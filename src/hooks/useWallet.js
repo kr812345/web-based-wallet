@@ -1,4 +1,4 @@
-import { generateMnemonicAndRoot, deriveAccount } from "../Utils/Wallet";
+import { generateMnemonicAndRoot, deriveAccount } from "../server/Wallet";
 import { useState, useEffect } from 'react';
 
 const useWallet = () => {
