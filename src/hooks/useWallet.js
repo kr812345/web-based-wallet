@@ -8,20 +8,21 @@ const useWallet = () => {
 
   useEffect(()=>{
     async function initWallet() { 
-      const { rootNode, mnemonic } = await generateMnemonicAndRoot();
-      console.log(rootNode, mnemonic);
+      const { rootnode, mnemonic } = await generateMnemonicAndRoot();
+      console.log(rootnode, mnemonic, accounts);
       setMnemonic(mnemonic);
-      setRootNode(rootNode);
+      setRootNode(rootnode);
       
-      const firstAccount = deriveAccount(rootNode, 0);  
-      setAccounts({firstAccount});
+      const firstAccount = deriveAccount(rootnode, 0);  
+      setAccounts(prev => [ ...prev, firstAccount]);
     }
+    initWallet()
   },[]);
   
   const createNewAccount = () => {
     if (!rootNode) return;
     const newAccount = deriveAccount(rootNode, accounts.length);
-    setAccounts(prev=>{[ ...prev, newAccount ]});
+    setAccounts(prev => [ ...prev, newAccount]);
   }
 
   return {
