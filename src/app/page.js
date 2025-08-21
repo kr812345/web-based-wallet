@@ -1,16 +1,19 @@
 "use client";
 import { CgChevronDown } from "react-icons/cg";
 import React, { useEffect, useState, useReducer, useCallback } from "react";
-import useWallet from "@/hooks/useWallet";
+import useWallet, { get_wallet_detail } from "@/hooks/useWallet";
 import { LuClipboard } from "react-icons/lu";
 import { toast, Toaster } from "sonner";
 
 const Home = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [_address, setAddress] = useState('');
   const { createNewAccount, mnemonic, accounts } = useWallet();
+  const { address, tokenBalances } = get_wallet_detail(_address);
 
   useEffect(() => {
     console.log(mnemonic);
+    setAddress('0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045');
   }, []);
 
   const handlePhrase = () => {
@@ -100,9 +103,17 @@ const Home = () => {
                 key={idx}
                 className="h-[300px] mx-2 p-4 space-y-0 flex flex-col justify-between bg-neutral-800 rounded-lg  overflow-y-hidden"
               >
+                <div className="flex justify-between">
                 <h1 className="font-semibold">
                   Account No: {acc?.account}
                 </h1>
+                <div className="flex-col text-xl items-end flex">
+                  <label className="">Balance</label>
+                  <span
+                    className="text-[24px] "
+                  >{ 0.000}</span>
+                </div>
+                </div>
                 <div className="flex-col flex">
                   <label>Address</label>
                   <input

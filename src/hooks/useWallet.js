@@ -1,3 +1,4 @@
+import { get_wallet_details } from "@/server/wallet_details";
 import { generateMnemonicAndRoot, deriveAccount } from "../server/Wallet";
 import { useState, useEffect } from 'react';
 
@@ -31,5 +32,23 @@ const useWallet = () => {
     createNewAccount,
   }
 }
+
+export const get_wallet_detail = (address) => {
+  const [tokenBalances, setTokenBalances] = useState([]);  
+  
+  useEffect(()=> {
+    const address_ = address.toString('hex');
+    const details = get_wallet_details(address_);
+    
+    setTokenBalances(prev => [...prev, details.tokenBalances])
+    console.log(address, tokenBalances);
+  },[])
+
+  return {
+    address, 
+    tokenBalances,
+  }
+
+  }
 
 export default useWallet;
